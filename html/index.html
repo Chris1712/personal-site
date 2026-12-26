@@ -2698,6 +2698,157 @@ const hand = {
   },
 }
 
+// Keep keys stable for saved progress. The first choice is correct before shuffling.
+const trivia = [
+  {
+    key: 'trivia:adult-count',
+    tier: 1,
+    prompt: 'How many bones are in the typical adult human skeleton?',
+    choices: ['206', '186', '226', '246'],
+    hint: 'There are 80 bones in the axial skeleton and 126 in the appendicular skeleton.',
+    fact: 'The textbook count is 206, but some people have extra small bones, so the total can vary.',
+    source: 'https://my.clevelandclinic.org/health/body/25176-bones',
+  },
+  {
+    key: 'trivia:longest',
+    tier: 1,
+    prompt: 'Which is the longest bone in the human body?',
+    choices: ['Femur', 'Humerus', 'Tibia', 'Fibula'],
+    hint: 'Its upper end fits into the hip socket.',
+    fact: 'The femur runs from your hip to your knee. It’s also the strongest bone in your body.',
+    source: 'https://my.clevelandclinic.org/health/body/22503-femur',
+  },
+  {
+    key: 'trivia:babies',
+    tier: 1,
+    prompt: 'Why do babies have more bones than adults?',
+    choices: ['Bones fuse together', 'Bones dissolve', 'Bones fall out', 'Bones shrink'],
+    hint: 'Think about how separate pieces of a baby’s skull become a solid structure.',
+    fact: 'Babies are usually born with about 270 bones. Many of these join together as they grow.',
+    source: 'https://my.clevelandclinic.org/health/body/25176-bones',
+  },
+  {
+    key: 'trivia:marrow',
+    tier: 1,
+    prompt: 'What does red bone marrow produce?',
+    choices: ['Blood cells', 'Hormones', 'Calcium', 'Cartilage'],
+    hint: 'Some of what it makes carries oxygen around your body.',
+    fact: 'Stem cells in red marrow give rise to red blood cells, white blood cells and platelets. Yellow marrow is mostly fat.',
+    source: 'https://www.cancer.gov/publications/dictionaries/cancer-terms/def/bone-marrow',
+  },
+  {
+    key: 'trivia:funny-bone',
+    tier: 2,
+    prompt: 'What are you actually hitting when you knock your funny bone?',
+    choices: ['The ulnar nerve', 'A tendon', 'A ligament', 'Cartilage'],
+    hint: 'The tingling can travel all the way to your little finger.',
+    fact: 'The ulnar nerve passes close to the skin at your elbow. It also carries sensation from your little finger and part of your ring finger.',
+    source: 'https://my.clevelandclinic.org/health/body/21664-ulnar-nerve',
+  },
+  {
+    key: 'trivia:giraffe',
+    tier: 2,
+    prompt: 'Which animal has the same number of neck vertebrae as a human?',
+    choices: ['Giraffe', 'Swan', 'Ostrich', 'Flamingo'],
+    hint: 'Most mammals share this feature.',
+    fact: 'Both humans and giraffes have seven neck vertebrae. Each of a giraffe’s is much longer than ours.',
+    source: 'https://animals.sandiegozoo.org/animals/giraffe',
+  },
+  {
+    key: 'trivia:beckham',
+    tier: 2,
+    prompt: 'Which bone did David Beckham famously break shortly before the 2002 World Cup?',
+    choices: ['Metatarsal', 'Tibia', 'Fibula', 'Patella'],
+    hint: 'The injury was in his left foot.',
+    fact: 'Beckham fractured his left second metatarsal. He recovered in time to captain England at the World Cup.',
+    source: 'https://www.theguardian.com/uk/2002/apr/12/worldcupfootball2002.football2',
+    context: 'https://inside.fifa.com/news/london-s-football-history-the-capital-s-captains-2904914',
+  },
+  {
+    key: 'trivia:space',
+    tier: 2,
+    prompt: 'What typically happens to astronauts’ bone density during prolonged spaceflight?',
+    choices: ['It decreases', 'It increases', 'It stays constant', 'It doubles'],
+    hint: 'In microgravity the hips and spine carry much less weight.',
+    fact: 'NASA reports an average loss of 1–1.5% of bone density per month on missions lasting four to six months.',
+    source: 'https://www.nasa.gov/reference/risk-of-spaceflight-induced-bone-changes/',
+  },
+  {
+    key: 'trivia:knievel',
+    tier: 3,
+    prompt:
+      'According to Guinness World Records, how many bone fractures had stuntman Evel Knievel suffered by the end of 1975?',
+    choices: ['433', '89', '167', '284'],
+    hint: 'The count was more than twice the number of bones in a typical adult skeleton.',
+    fact: 'The tally counts repeat fractures. Knievel later broke both arms attempting to jump a tank of sharks.',
+    source: 'https://www.guinnessworldrecords.com/world-records/most-broken-bones-in-a-lifetime',
+  },
+  {
+    key: 'trivia:richard-iii',
+    tier: 3,
+    prompt:
+      'Which part of Richard III’s skeleton, found beneath a Leicester car park, showed multiple potentially fatal battle wounds?',
+    choices: ['Skull', 'Pelvis', 'Rib cage', 'Spine'],
+    hint: 'A piece of armour that usually protected this area appears to have been missing.',
+    fact: 'The pattern of blade wounds suggests Richard was no longer wearing his helmet when he received those blows at Bosworth.',
+    source: 'https://le.ac.uk/richard-iii/identification/osteology/injuries/how-richard-iii-died',
+  },
+  {
+    key: 'trivia:rib-pairs',
+    tier: 1,
+    prompt: 'How many pairs of ribs does a typical human have?',
+    choices: ['12', '10', '14', '16'],
+    hint: 'There are 24 individual ribs in a typical rib cage.',
+    fact: 'The bottom two pairs are called floating ribs because they don’t attach to the front of the rib cage.',
+    source: 'https://my.clevelandclinic.org/health/body/rib-cage',
+  },
+  {
+    key: 'trivia:smallest-bone',
+    tier: 1,
+    prompt: 'Where is the smallest bone in the human body?',
+    choices: ['Ear', 'Nose', 'Little toe', 'Finger'],
+    hint: 'It belongs to a chain of three tiny bones that transmit vibrations.',
+    fact: 'The stapes is shaped like a tiny stirrup. It passes sound vibrations from the middle ear to the inner ear.',
+    source: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5324402/',
+  },
+  {
+    key: 'trivia:shark',
+    tier: 1,
+    prompt: 'How many bones does a shark have?',
+    choices: ['0', '42', '206', '350'],
+    hint: 'A skeleton can be made entirely of cartilage.',
+    fact: 'Shark skeletons are made of cartilage, the same flexible material found in your ears and nose.',
+    source: 'https://www.fisheries.noaa.gov/national/outreach-and-education/fun-facts-about-shocking-sharks',
+  },
+  {
+    key: 'trivia:wishbone',
+    tier: 2,
+    prompt: 'Which two bones fuse to form a chicken’s wishbone?',
+    choices: ['Collarbones', 'Ribs', 'Shoulder blades', 'Vertebrae'],
+    hint: 'In humans, these bones run from the breastbone to the shoulders.',
+    fact: 'Velociraptors also had wishbones. Their shape differed from the wishbones of modern birds that fly.',
+    source: 'https://www.nhm.ac.uk/discover/velociraptor-facts.html',
+  },
+  {
+    key: 'trivia:carpal-fracture',
+    tier: 3,
+    prompt: 'Which of the eight carpal bones is most commonly fractured?',
+    choices: ['Scaphoid', 'Lunate', 'Hamate', 'Trapezium'],
+    hint: 'This boat-shaped bone sits on the thumb side of the wrist, next to the radius.',
+    fact: 'Scaphoid fractures often follow a fall onto an outstretched hand. They can be difficult to spot on the first X-ray.',
+    source: 'https://www.worcsacute.nhs.uk/leaflets/suspected-scaphoid-injury/',
+  },
+  {
+    key: 'trivia:hyoid',
+    tier: 3,
+    prompt: 'Which is the only bone in the human body that doesn’t directly articulate with another bone?',
+    choices: ['Hyoid', 'Coccyx', 'Patella', 'Stapes'],
+    hint: 'This U-shaped bone supports the tongue.',
+    fact: 'Muscles and ligaments suspend the hyoid in your neck. It helps you speak and swallow.',
+    source: 'https://my.clevelandclinic.org/health/body/hyoid-bone',
+  },
+]
+
 // Anterior view. Left and right always refer to the subject.
 // Coordinates in skeleton.svg, followed by the corresponding SVG group if available.
 const points = {
@@ -2740,16 +2891,24 @@ const bones = [...axial, ...limbs].map(([id, name, tier, region, ...clues]) => {
     group: palm ? 'bone-' + part : point?.[2],
   }
 })
-const questions = bones.flatMap((bone) =>
+const anatomy = bones.flatMap((bone) =>
   (bone.point ? ['identify', 'locate', 'first', 'second'] : ['first', 'second']).map((mode) => ({
     key: bone.id + ':' + mode,
     bone,
+    tier: bone.tier,
+    correct: bone.id,
     mode,
   })),
 )
+const general = trivia.map((q) => ({ ...q, mode: 'trivia', correct: q.choices[0] }))
+const questions = [...anatomy, ...general]
 
 const byKey = new Map(questions.map((q) => [q.key, q]))
 const byId = new Map(bones.map((b) => [b.id, b]))
+function label(q, id) {
+  if (q.mode === 'trivia') return q.choices.includes(id) ? id : undefined
+  return byId.get(id)?.name
+}
 const pick = (array) => array[Math.floor(Math.random() * array.length)]
 function shuffle(array) {
   for (let i = array.length - 1; i > 0; i--) {
@@ -2763,19 +2922,29 @@ function choose(state) {
   const roll = Math.random(),
     rating = state.correct
   const tier = roll < Math.min(0.4, rating / 160) ? 3 : roll < Math.min(0.8, rating / 45) ? 2 : 1
+  const count = (q) => state.records[q.key]?.asked || 0
+  if (state.total + 1 >= state.nextTrivia) {
+    // Prefer unseen questions, with the usual difficulty mix breaking ties.
+    const unlocked = general.filter((q) => q.tier <= (rating >= 20 ? 3 : rating >= 5 ? 2 : 1))
+    const last = state.history.find(([key]) => byKey.get(key)?.mode === 'trivia')
+    const pool = unlocked.filter((q) => q.key !== last?.[0])
+    const min = Math.min(...pool.map(count))
+    const fresh = pool.filter((q) => count(q) === min)
+    return pick(fresh.filter((q) => q.tier === tier)) ?? pick(fresh)
+  }
   const previous = byKey.get(state.key)
-  const recent = state.history.slice(0, 6).map(([key]) => byKey.get(key)?.bone.id)
+  const recent = state.history.slice(0, 6).map(([key]) => byKey.get(key)?.bone?.id)
   const modes = ['identify', 'locate', 'clue']
   const type = (q) => (modes.includes(q.mode) ? q.mode : 'clue')
   const mode = pick([...modes, 'clue', 'clue'].filter((m) => !previous || type(previous) !== m))
-  const eligible = questions.filter((q) => q.bone.tier === tier && !recent.includes(q.bone.id))
+  const eligible = anatomy.filter((q) => q.tier === tier && !recent.includes(q.bone.id))
   const pool = eligible.filter((q) => type(q) === mode)
   const candidates = pool.length ? pool : eligible
-  const count = (q) => state.records[q.key]?.asked || 0
   const min = Math.min(...candidates.map(count))
   return pick(candidates.filter((q) => count(q) === min))
 }
 function options(q, state) {
+  if (q.mode === 'trivia') return shuffle([...q.choices])
   const b = q.bone
   if (!state.total) return ['l_radius', 'l_humerus', 'l_ulna', 'l_clavicle']
   let pool = bones.filter((o) => o !== b && (!o.side || o.side === b.side))
@@ -2852,7 +3021,10 @@ function save() {
   }
 }
 function start() {
+  const interval = () => 10 + Math.floor(Math.random() * 6)
+  state.nextTrivia ??= state.total + interval()
   const q = choose(state)
+  if (q.mode === 'trivia') state.nextTrivia = state.total + 1 + interval()
   Object.assign(state, { key: q.key, options: options(q, state), answer: null, hint: false })
   const record = (state.records[q.key] ??= { asked: 0, correct: 0 })
   record.asked++
@@ -2860,7 +3032,7 @@ function start() {
 }
 function answer(id) {
   if (state.answer) return
-  const right = id === state.key.split(':')[0]
+  const right = id === byKey.get(state.key).correct
   state.answer = id
   state.total++
   state.streak = right ? state.streak + 1 : 0
@@ -2997,7 +3169,7 @@ function draw() {
 function status(id) {
   return !state.answer
     ? ''
-    : id === byKey.get(state.key).bone.id
+    : id === byKey.get(state.key).correct
       ? 'correct'
       : id === state.answer
         ? 'wrong'
@@ -3007,10 +3179,12 @@ function rankIndex() {
   return ranks.findLastIndex(([threshold]) => threshold <= state.correct)
 }
 function render() {
-  const { bone, mode } = byKey.get(state.key)
+  const q = byKey.get(state.key)
+  const { bone, mode, tier, correct } = q
+  const generalKnowledge = mode === 'trivia'
   const locate = mode === 'locate',
     clue = ['first', 'second'].includes(mode)
-  diagram.hidden = clue && !(state.answer && bone.point)
+  diagram.hidden = generalKnowledge || (clue && !(state.answer && bone.point))
   const rank = rankIndex(),
     base = ranks[rank][0]
   $('#rank').textContent = ranks[rank][1]
@@ -3019,7 +3193,7 @@ function render() {
   $('#score').textContent = state.correct + ' / ' + state.total
   $('#streak').textContent = state.streak
   $('#number').textContent = 'Question ' + String(state.total + (state.answer ? 0 : 1)).padStart(2, '0')
-  $('#difficulty').dataset.tier = bone.tier
+  $('#difficulty').dataset.tier = tier
   $('#difficulty').innerHTML =
     icon(
       [0, 1, 2]
@@ -3032,23 +3206,25 @@ function render() {
             '" width="5" height="' +
             (7 + i * 5) +
             '" rx="1" stroke="none" fill="currentColor" opacity="' +
-            (i < bone.tier ? 1 : 0.28) +
+            (i < tier ? 1 : 0.28) +
             '"/>',
         )
         .join(''),
-    ) + levels[bone.tier]
-  $('h1').className = clue ? 'description' : ''
-  $('h1').textContent = clue
-    ? bone.clues[Number(mode === 'second')]
-    : locate
-      ? 'Find the ' + bone.name[0].toLowerCase() + bone.name.slice(1) + '.'
-      : bone.group
-        ? 'Which bone is highlighted?'
-        : 'Which bone is marked?'
+    ) + levels[tier]
+  $('h1').className = generalKnowledge || clue ? 'description' : ''
+  $('h1').textContent =
+    q.prompt ??
+    (clue
+      ? bone.clues[Number(mode === 'second')]
+      : locate
+        ? 'Find the ' + bone.name[0].toLowerCase() + bone.name.slice(1) + '.'
+        : bone.group
+          ? 'Which bone is highlighted?'
+          : 'Which bone is marked?')
   const answers = $('#answers')
   answers.className = locate
     ? 'picker'
-    : state.options.some((id) => byId.get(id).name.length > 18)
+    : state.options.some((id) => label(q, id).length > 18)
       ? 'long'
       : ''
   answers.innerHTML = locate ? '<p>Choose a marker on the diagram or its letter below.</p>' : ''
@@ -3058,20 +3234,21 @@ function render() {
     button.className = 'option ' + result
     button.disabled = !!state.answer
     button.innerHTML =
-      (locate ? letters[i] : '<span class="key">' + letters[i] + '</span>' + byId.get(id).name) +
+      (locate ? letters[i] : '<span class="key">' + letters[i] + '</span>' + label(q, id)) +
       (result ? icon(result === 'correct' ? 'check' : 'close') : '')
 
     button.onclick = () => answer(id)
     answers.append(button)
   })
-  const solution = (locate ? 'Point ' + letters[state.options.indexOf(bone.id)] + ' · ' : '') + bone.name
-  const hint = bone.clues[mode === 'first' ? 1 : 0]
+  const solution =
+    (locate ? 'Point ' + letters[state.options.indexOf(correct)] + ' · ' : '') + label(q, correct)
+  const hint = q.hint ?? bone.clues[mode === 'first' ? 1 : 0]
   $('#hint').hidden = !!state.answer || state.hint
   $('#next').hidden = !state.answer
   $('#result').innerHTML = state.answer
-    ? (state.answer === bone.id
+    ? (state.answer === correct
         ? '<b>Correct! ' + solution + '</b>'
-        : '<b class="error">The correct answer is ' + solution + '.</b>') + hint
+        : '<b class="error">The correct answer is ' + solution + '.</b>') + (q.fact ?? hint)
     : state.hint
       ? '<b>Hint</b>' + hint
       : ''
@@ -3102,15 +3279,16 @@ $('#stats').onclick = () => {
     state.history
       .map(([key, id]) => {
         const q = byKey.get(key)
-        if (!q || !byId.has(id)) return ''
+        if (!q || !label(q, id)) return ''
         return (
           '<div>' +
-          (id === q.bone.id ? '✓ ' : '✗ ') +
-          q.bone.name +
+          (id === q.correct ? '✓ ' : '✗ ') +
+          label(q, q.correct) +
           '<small>' +
-          ({ identify: 'Identify', locate: 'Locate' }[q.mode] ||
+          (q.prompt ||
+            { identify: 'Identify', locate: 'Locate' }[q.mode] ||
             q.bone.clues[Number(q.mode === 'second')]) +
-          (id === q.bone.id ? '' : ' · You chose ' + byId.get(id).name) +
+          (id === q.correct ? '' : ' · You chose ' + label(q, id)) +
           '</small></div>'
         )
       })
@@ -3152,7 +3330,7 @@ document.onkeydown = (e) => {
   if (e.key === 'Escape' && diagram.classList.contains('large')) toggleLarge()
   if (/^[a-d]$/i.test(e.key)) answer(state.options[letters.indexOf(e.key.toUpperCase())])
 }
-if (!byKey.has(state.key) || !state.options?.every((id) => byId.has(id))) start()
+if (!byKey.has(state.key) || !state.options?.every((id) => label(byKey.get(state.key), id))) start()
 render()
 new ResizeObserver(draw).observe(canvas)
 
